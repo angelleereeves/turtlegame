@@ -1,0 +1,54 @@
+import turtle
+import random
+
+# Set up the screen
+screen = turtle.Screen()
+screen.title("Catch the Gold Dot!")
+screen.bgcolor("black")
+screen.setup(width=600, height=600)
+screen.tracer(0) # Makes the game run smooth
+
+# Create the Player (Blue Turtle)
+player = turtle.Turtle()
+player.shape("turtle")
+player.color("cyan")
+player.penup()
+player.speed(0)
+
+# Create the Goal (Gold Circle)
+goal = turtle.Turtle()
+goal.shape("circle")
+goal.color("gold")
+goal.penup()
+goal.speed(0)
+goal.goto(100, 100)
+
+score = 0
+
+# Movement functions
+def move_up(): player.setheading(90); player.forward(20)
+def move_down(): player.setheading(270); player.forward(20)
+def move_left(): player.setheading(180); player.forward(20)
+def move_right(): player.setheading(0); player.forward(20)
+
+# Keyboard bindings
+screen.listen()
+screen.onkey(move_up, "Up")
+screen.onkey(move_down, "Down")
+screen.onkey(move_left, "Left")
+screen.onkey(move_right, "Right")
+
+# Main Game Loop
+while True:
+    screen.update()
+
+    # Check for collision (Distance between player and goal)
+    if player.distance(goal) < 20:
+        score += 1
+        print(f"Score: {score}")
+        # Move goal to a random spot
+        x = random.randint(-280, 280)
+        y = random.randint(-280, 280)
+        goal.goto(x, y)
+
+screen.mainloop()
